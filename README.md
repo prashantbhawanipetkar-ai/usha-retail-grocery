@@ -12,16 +12,24 @@ A premium, pure-vegetarian Indian grocery shopping website.
 
 ## Store rules
 - English-only customer interface.
-- Pure vegetarian products only; verify ambiguous frozen products before publishing.
+- Only products explicitly verified as pure vegetarian may be published.
+- Ambiguous products must remain unpublished until the store confirms their ingredients.
 - Do not include Fresh Produce or Kitchen & Household Essentials.
-- The WhatsApp destination must be editable in the admin settings.
+- The WhatsApp destination must be editable in admin settings, not embedded in page code.
 - Admin product/category management must be protected by secure authentication.
 
 ## Technical direction
 - Next.js application, deployed through Vercel.
-- Managed PostgreSQL database for shared catalogue and orders/lists.
-- Secure admin authentication, server-side validation, rate limiting, and backups.
+- PostgreSQL data model managed with Prisma.
+- Shared catalogue, store settings, admin accounts, and shopping-list records.
+- Catalogue API returns only active categories and active products marked vegetarian-verified.
+- Server-side validation, rate limiting, and backups are required before production launch.
 - No browser-only localStorage as the production data store.
 
 ## Development status
-Initial repository setup. Customer-facing preview comes before production launch. The real store aisle photo and final logo assets must be supplied/confirmed before the homepage is considered complete.
+- Initial customer-facing preview exists, but currently uses illustrative sample products.
+- PostgreSQL schema and read-only vegetarian-verified catalogue API have been added.
+- Database is not connected yet; no live catalogue has been imported.
+- Admin authentication/dashboard, shopping-list persistence, WhatsApp settings, and full catalogue import remain to be implemented.
+- The real store aisle photo can be added later; it does not block development.
+- Preview must be reviewed by the store owner before production launch.
