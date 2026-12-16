@@ -28,7 +28,7 @@ A premium, pure-vegetarian Indian grocery shopping website.
 
 ## Development status
 - Initial customer-facing preview exists, but currently uses illustrative sample products.
-- PostgreSQL schema and read-only vegetarian-verified catalogue API have been added.
+- PostgreSQL schema, initial database migration, and read-only vegetarian-verified catalogue API have been added.
 - Database is not connected yet; no live catalogue has been imported.
 - Admin authentication/dashboard, shopping-list persistence, WhatsApp settings, and full catalogue import remain to be implemented.
 - The real store aisle photo can be added later; it does not block development.
