@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum FulfilmentMethod {
+  HOME_DELIVERY
+  STORE_PICKUP
+}
+
+enum ShoppingListStatus {
+  RECEIVED
+  CONTACTED
+  FULFILLED
+  CANCELLED
+}
+
+enum AdminRole {
+  OWNER
+  MANAGER
+  CATALOGUE_EDITOR
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  description String?
+  sortOrder   Int       @default(0)
+  active      Boolean   @default(true)
+  products    Product[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([active, sortOrder])
+}
+
+model Product {
+  id                 String     @id @default(cuid())
+  sku                String     @unique
+  name               String
+  description        String?
+  variant            String?
+  packSizes          String[]   @default([])
+  unitType           String?
+  searchKeywords     String[]   @default([])
+  vegetarianVerified Boolean    @default(false)
+  active             Boolean    @default(false)
+  categoryId         String
+  category           Category   @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  listItems          ShoppingListItem[]
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+
+  @@index([categoryId, active])
+  @@index([active, vegetarianVerified])
+  @@index([name])
+}
+
+model ShoppingList {
+  id             String              @id @default(cuid())
+  customerName   String
+  customerMobile String
+  fulfilment     FulfilmentMethod
+  status         ShoppingListStatus  @default(RECEIVED)
+  items          ShoppingListItem[]
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+
+  @@index([createdAt])
+  @@index([status, createdAt])
+}
+
+model ShoppingListItem {
+  id                 String        @id @default(cuid())
+  shoppingListId     String
+  shoppingList       ShoppingList  @relation(fields: [shoppingListId], references: [id], onDelete: Cascade)
+  productId          String?
+  product            Product?      @relation(fields: [productId], references: [id], onDelete: SetNull)
+  productName        String
+  selectedPackSize   String?
+  quantity           Int
+  preferredBrandNote String?
+  createdAt          DateTime      @default(now())
+
+  @@index([shoppingListId])
+  @@index([productId])
+}
+
+model StoreSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model AdminAccount {
+  id                 String    @id @default(cuid())
+  authProviderUserId String    @unique
+  email              String    @unique
+  role               AdminRole @default(CATALOGUE_EDITOR)
+  active             Boolean   @default(true)
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@index([active, role])
+}
